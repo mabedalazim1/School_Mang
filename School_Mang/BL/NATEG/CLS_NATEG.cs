@@ -9,7 +9,7 @@ namespace School_Mang.BL.NATEG
         private DataAcceseLayer DAL = new DataAcceseLayer();
         private SiteAccessLayer SiteAccess = new SiteAccessLayer();
 
-        
+
 
         public void Update_Golos_Data(int std_code, int Golos)
         {
@@ -20,7 +20,7 @@ namespace School_Mang.BL.NATEG
             );
         }
 
-        
+
         public DataTable Get_Golos_Edit_Data(int Grade_Id, string Get_All = "no")
         {
             return DAL.ExecQuery("SP_Get_Golos_Edit_Data",
@@ -145,28 +145,28 @@ namespace School_Mang.BL.NATEG
             );
         }
 
-       public void Update_Mark(
-                           int student_Id, decimal arabic_degre, decimal dain_degre,
-                           decimal math_degre, decimal scince_degre, decimal social_degre,
-                           decimal english_degre, decimal maharat_degre, decimal tocnolegy_degre,
-                           decimal french_degre, decimal general_degre, int sort_code, int test_kind_Id)
-{
-    SiteAccess.ExecNonQuery("SP_Update_Mark",
-        SqlParam.Int("@student_Id", student_Id),
-        SqlParam.Decimal("@arabic_degre", arabic_degre),
-        SqlParam.Decimal("@dain_degre", dain_degre),
-        SqlParam.Decimal("@math_degre", math_degre),
-        SqlParam.Decimal("@scince_degre", scince_degre),
-        SqlParam.Decimal("@social_degre", social_degre),
-        SqlParam.Decimal("@english_degre", english_degre),
-        SqlParam.Decimal("@maharat_degre", maharat_degre),
-        SqlParam.Decimal("@tocnolegy_degre", tocnolegy_degre),
-        SqlParam.Decimal("@french_degre", french_degre),
-        SqlParam.Decimal("@general_degre", general_degre),
-        SqlParam.Int("@sort_code", sort_code),
-        SqlParam.Int("@test_kind_Id", test_kind_Id)
-    );
-}
+        public void Update_Mark(
+                            int student_Id, decimal arabic_degre, decimal dain_degre,
+                            decimal math_degre, decimal scince_degre, decimal social_degre,
+                            decimal english_degre, decimal maharat_degre, decimal tocnolegy_degre,
+                            decimal french_degre, decimal general_degre, int sort_code, int test_kind_Id)
+        {
+            SiteAccess.ExecNonQuery("SP_Update_Mark",
+                SqlParam.Int("@student_Id", student_Id),
+                SqlParam.Decimal("@arabic_degre", arabic_degre),
+                SqlParam.Decimal("@dain_degre", dain_degre),
+                SqlParam.Decimal("@math_degre", math_degre),
+                SqlParam.Decimal("@scince_degre", scince_degre),
+                SqlParam.Decimal("@social_degre", social_degre),
+                SqlParam.Decimal("@english_degre", english_degre),
+                SqlParam.Decimal("@maharat_degre", maharat_degre),
+                SqlParam.Decimal("@tocnolegy_degre", tocnolegy_degre),
+                SqlParam.Decimal("@french_degre", french_degre),
+                SqlParam.Decimal("@general_degre", general_degre),
+                SqlParam.Int("@sort_code", sort_code),
+                SqlParam.Int("@test_kind_Id", test_kind_Id)
+            );
+        }
 
         public void Update_Sery_Data(int Golos, int Sery)
         {
@@ -194,11 +194,11 @@ namespace School_Mang.BL.NATEG
                 SqlParam.Float("@badnia", badnia)
             );
         }
-  public void Add_Amal_A_1_2(int Golos,
-                             decimal arabic_A_1, decimal dain_A_1,
-                             decimal math_A_1, decimal scince_A_1,
-                             decimal english_A_1, decimal maharat_A_1,
-                             decimal mabday, decimal nehay)
+        public void Add_Amal_A_1_2(int Golos,
+                                   decimal arabic_A_1, decimal dain_A_1,
+                                   decimal math_A_1, decimal tokatso,
+                                   decimal english_A_1, decimal maharat_A_1,
+                                   decimal mabday, decimal nehay)
         {
             DAL.ExecNonQuery("SP_Add_Amal_A_4_5_6",
                 SqlParam.Int("@Golos", Golos),
@@ -206,7 +206,7 @@ namespace School_Mang.BL.NATEG
                 SqlParam.Float("@arabic_A_1", arabic_A_1),
                 SqlParam.Float("@dain_A_1", dain_A_1),
                 SqlParam.Float("@math_A_1", math_A_1),
-                SqlParam.Float("@scince_A_1", scince_A_1),
+                SqlParam.Float("@scince_A_1", tokatso),
                 SqlParam.Float("@social_A_1", mabday),
                 SqlParam.Float("@english_A_1", english_A_1),
                 SqlParam.Float("@maharat_A_1", maharat_A_1),
@@ -216,7 +216,7 @@ namespace School_Mang.BL.NATEG
 
         public void Add_Amal_A_3(int Golos,
                                  decimal arabic_A_1, decimal dain_A_1,
-                                 decimal math_A_1, decimal scince_A_1,
+                                 decimal math_A_1, decimal tokatso,
                                  decimal english_A_1, decimal maharat_A_1)
         {
 
@@ -226,7 +226,7 @@ namespace School_Mang.BL.NATEG
                 SqlParam.Float("@arabic_A_1", arabic_A_1),
                 SqlParam.Float("@dain_A_1", dain_A_1),
                 SqlParam.Float("@math_A_1", math_A_1),
-                SqlParam.Float("@scince_A_1", scince_A_1),
+                SqlParam.Float("@scince_A_1", tokatso),
                 SqlParam.Float("@social_A_1", 0),
                 SqlParam.Float("@english_A_1", english_A_1),
                 SqlParam.Float("@maharat_A_1", maharat_A_1),
@@ -237,7 +237,7 @@ namespace School_Mang.BL.NATEG
                                     decimal arabic_A_1, decimal dain_A_1,
                                     decimal math_A_1, decimal scince_A_1,
                                     decimal social_A_1, decimal english_A_1,
-                                    decimal maharat_A_1 , decimal tocnolegy_A_1)
+                                    decimal maharat_A_1, decimal tocnolegy_A_1)
         {
 
             DAL.ExecNonQuery("SP_Add_Amal_A_4_5_6",
@@ -298,7 +298,7 @@ namespace School_Mang.BL.NATEG
 
         public void Add_Amal_B_1_2(int Golos,
                                    decimal arabic_B_1, decimal dain_B_1,
-                                   decimal math_B_1, decimal scince_B_1,
+                                   decimal math_B_1, decimal tokatso,
                                   decimal english_B_1, decimal maharat_B_1,
                                     decimal mabday, decimal nehay)
         {
@@ -309,7 +309,7 @@ namespace School_Mang.BL.NATEG
                            SqlParam.Float("@arabic_B_1", arabic_B_1),
                            SqlParam.Float("@dain_B_1", dain_B_1),
                            SqlParam.Float("@math_B_1", math_B_1),
-                           SqlParam.Float("@scince_B_1", scince_B_1),
+                           SqlParam.Float("@scince_B_1", tokatso),
                            SqlParam.Float("@social_B_1", mabday),
                            SqlParam.Float("@english_B_1", english_B_1),
                            SqlParam.Float("@maharat_B_1", maharat_B_1),
@@ -319,8 +319,8 @@ namespace School_Mang.BL.NATEG
 
         public void Add_Amal_B_3(int Golos,
                                    decimal arabic_B_1, decimal dain_B_1,
-                                   decimal math_B_1, decimal scince_B_1,
-                                  decimal english_B_1,decimal maharat_B_1)
+                                   decimal math_B_1, decimal tokatso,
+                                  decimal english_B_1, decimal maharat_B_1)
         {
 
             DAL.ExecNonQuery("SP_Add_Amal_B_4_5_6",
@@ -329,7 +329,7 @@ namespace School_Mang.BL.NATEG
         SqlParam.Float("@arabic_B_1", arabic_B_1),
         SqlParam.Float("@dain_B_1", dain_B_1),
         SqlParam.Float("@math_B_1", math_B_1),
-        SqlParam.Float("@scince_B_1", scince_B_1),
+        SqlParam.Float("@scince_B_1", tokatso),
         SqlParam.Float("@social_B_1", 0),
         SqlParam.Float("@english_B_1", english_B_1),
         SqlParam.Float("@maharat_B_1", maharat_B_1),

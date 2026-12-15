@@ -118,7 +118,7 @@ namespace School_Mang.BL.Services.Nateg
                 ("arabic", typeof(decimal)),
                 ("dain", typeof(decimal)),
                 ("math", typeof(decimal)),
-                ("scince", typeof(decimal)),
+                ("scince", typeof(decimal)), // التوكاتسو بدلا من المتعدد من عام 2027 قرار 151 لسنة 2026
                 ("english", typeof(decimal)),
                 ("maharat", typeof(decimal)),
                 ("mabday", typeof(decimal)),
@@ -134,8 +134,8 @@ namespace School_Mang.BL.Services.Nateg
                 row["arabic"] = ReadDecimalValue(range, i, 5);
                 row["dain"] = ReadDecimalValue(range, i, 6);
                 row["math"] = ReadDecimalValue(range, i, 7);
-                row["scince"] = ReadDecimalValue(range, i, 8);
-                row["english"] = ReadDecimalValue(range, i, 9);
+                row["scince"] = ReadDecimalValue(range, i, 9); // التوكاتسو
+                row["english"] = ReadDecimalValue(range, i, 8);
                 row["maharat"] = ReadDecimalValue(range, i, 10);
                 row["mabday"] = ReadDecimalValue(range, i, 11);
                 row["nehay"] = ReadDecimalValue(range, i, 12);
@@ -153,7 +153,7 @@ namespace School_Mang.BL.Services.Nateg
                 ("arabic", typeof(decimal)),
                 ("dain", typeof(decimal)),
                 ("math", typeof(decimal)),
-                ("scince", typeof(decimal)),
+                ("scince", typeof(decimal)),// التوكاتسو بدلا من المتعدد من عام 2027 قرار 151 لسنة 2026
                 ("english", typeof(decimal)),
                 ("maharat", typeof(decimal))
             );
@@ -168,8 +168,8 @@ namespace School_Mang.BL.Services.Nateg
                 row["arabic"] = ReadDecimalValue(range, i, 5);
                 row["dain"] = ReadDecimalValue(range, i, 6);
                 row["math"] = ReadDecimalValue(range, i, 7);
-                row["scince"] = ReadDecimalValue(range, i, 8);
-                row["english"] = ReadDecimalValue(range, i, 9);
+                row["scince"] = ReadDecimalValue(range, i, 9);// التوكاتسو
+                row["english"] = ReadDecimalValue(range, i, 8);
                 row["maharat"] = ReadDecimalValue(range, i, 10);
 
                 dt.Rows.Add(row);
@@ -244,8 +244,8 @@ namespace School_Mang.BL.Services.Nateg
                 {
                     case 0:
                         row["math"] = ReadDecimalValue(range, i, 5);
-                        row["scince"] = ReadDecimalValue(range, i, 6);
-                        row["english"] = ReadDecimalValue(range, i, 7);
+                        row["scince"] =0; //  تم الغاءالمتعدد من عام 2027 قرار 151 لسنة 2026
+                        row["english"] = ReadDecimalValue(range, i, 6);
                         row["social"] = 0;
                         row["maharat"] = 0;
                         row["tocnolegy"] = 0;

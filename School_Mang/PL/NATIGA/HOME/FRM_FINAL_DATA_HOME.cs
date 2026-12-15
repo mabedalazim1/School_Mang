@@ -55,7 +55,7 @@ namespace School_Mang.PL.NATIGA.HOME
             if (fileName == null)
             {
                 MSG.ErrorMesg("تم إلغاء الإجراء..!");
-                BL.Globals.Dir_Path = "D://Rasd";
+                Globals.Dir_Path = "D://Rasd";
                 return;
             }
 
@@ -69,7 +69,7 @@ namespace School_Mang.PL.NATIGA.HOME
                 if (info == null || !info.IsValid)
                 {
                     MSG.ErrorMesg(info?.ErrorMessage ?? "تعذر قراءة بيانات الملف.");
-                    BL.Globals.Dir_Path = "D://Rasd";
+                    Globals.Dir_Path = "D://Rasd";
                     return;
                 }
 
@@ -84,7 +84,7 @@ namespace School_Mang.PL.NATIGA.HOME
                                    "هل تريد المتابعة .. ؟") != DialogResult.Yes)
                 {
                     MSG.ErrorMesg("تم إلغاء الإجراء ..!");
-                    BL.Globals.Dir_Path = "D://Rasd";
+                    Globals.Dir_Path = "D://Rasd";
                     return;
                 }
 

@@ -168,20 +168,30 @@ namespace School_Mang.PL.NATIGA
         private void ChangLayOut()
         {
             byte year = Convert.ToByte(Properties.Settings.Default.year_cod);
-
             int grade_id = _context.Natiga.TestGradeId;
-            if (grade_id < 4 || grade_id > 9)
+
+            if (year > 5)
             {
-                if(year < 4)
+                btn_amal_nesf.Visible = true;
+                btn_amal_akher.Visible = true;
+                btn_test_akher.Visible = true;
+                btn_absent_std.Visible = true;
+                btn_test_nesf.Visible = true;
+
+                btn_test_akher.ButtonText = "اختبار أخر العام";
+            }
+            else if (grade_id < 4 || grade_id > 9)
+            {
+                if (year < 4)
                 {
                     btn_amal_nesf.Visible = false;
                     btn_amal_akher.Visible = false;
                     btn_test_akher.Visible = true;
                     btn_absent_std.Visible = false;
                     btn_test_nesf.Visible = false;
+
                     btn_test_akher.ButtonText = "تقييم أخر العام";
                 }
-
             }
             else
             {
@@ -190,15 +200,22 @@ namespace School_Mang.PL.NATIGA
                 btn_test_akher.Visible = true;
                 btn_absent_std.Visible = true;
                 btn_test_nesf.Visible = true;
+
                 btn_test_akher.ButtonText = "اختبار أخر العام";
-
             }
-
-
         }
         private void DisableBtn()
         {
             int grade_id = _context.Natiga.TestGradeId;
+            byte year = Convert.ToByte(Properties.Settings.Default.year_cod);
+
+            if (year > 5)
+            {
+                btn_test_akher.Enabled = true;
+                btn_test_nesf.Enabled = true;
+                return;
+            }
+
             switch (grade_id)
             {
                 case 1:

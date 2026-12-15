@@ -262,7 +262,7 @@ namespace School_Mang.PL.NATIGA
             // 
             this.txt_scince.Font = new System.Drawing.Font("Noto Naskh Arabic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_scince.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
-            this.txt_scince.Location = new System.Drawing.Point(518, 64);
+            this.txt_scince.Location = new System.Drawing.Point(433, 64);
             this.txt_scince.MaxLength = 20;
             this.txt_scince.Name = "txt_scince";
             this.txt_scince.Size = new System.Drawing.Size(68, 40);
@@ -275,7 +275,7 @@ namespace School_Mang.PL.NATIGA
             this.lbl_sinces.AutoSize = true;
             this.lbl_sinces.Font = new System.Drawing.Font("Noto Naskh Arabic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_sinces.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(60)))), ((int)(((byte)(60)))));
-            this.lbl_sinces.Location = new System.Drawing.Point(532, 31);
+            this.lbl_sinces.Location = new System.Drawing.Point(447, 31);
             this.lbl_sinces.Name = "lbl_sinces";
             this.lbl_sinces.Size = new System.Drawing.Size(42, 29);
             this.lbl_sinces.TabIndex = 123;
@@ -331,7 +331,7 @@ namespace School_Mang.PL.NATIGA
             // 
             this.txt_english.Font = new System.Drawing.Font("Noto Naskh Arabic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_english.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
-            this.txt_english.Location = new System.Drawing.Point(266, 64);
+            this.txt_english.Location = new System.Drawing.Point(513, 64);
             this.txt_english.MaxLength = 20;
             this.txt_english.Name = "txt_english";
             this.txt_english.Size = new System.Drawing.Size(68, 40);
@@ -344,7 +344,7 @@ namespace School_Mang.PL.NATIGA
             this.lbl_english.AutoSize = true;
             this.lbl_english.Font = new System.Drawing.Font("Noto Naskh Arabic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_english.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(60)))), ((int)(((byte)(60)))));
-            this.lbl_english.Location = new System.Drawing.Point(289, 31);
+            this.lbl_english.Location = new System.Drawing.Point(536, 31);
             this.lbl_english.Name = "lbl_english";
             this.lbl_english.Size = new System.Drawing.Size(24, 29);
             this.lbl_english.TabIndex = 110;
@@ -354,7 +354,7 @@ namespace School_Mang.PL.NATIGA
             // 
             this.txt_social.Font = new System.Drawing.Font("Noto Naskh Arabic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_social.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
-            this.txt_social.Location = new System.Drawing.Point(350, 64);
+            this.txt_social.Location = new System.Drawing.Point(265, 64);
             this.txt_social.MaxLength = 20;
             this.txt_social.Name = "txt_social";
             this.txt_social.Size = new System.Drawing.Size(68, 40);
@@ -367,7 +367,7 @@ namespace School_Mang.PL.NATIGA
             this.lbl_social.AutoSize = true;
             this.lbl_social.Font = new System.Drawing.Font("Noto Naskh Arabic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_social.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(60)))), ((int)(((byte)(60)))));
-            this.lbl_social.Location = new System.Drawing.Point(354, 31);
+            this.lbl_social.Location = new System.Drawing.Point(269, 31);
             this.lbl_social.Name = "lbl_social";
             this.lbl_social.Size = new System.Drawing.Size(59, 29);
             this.lbl_social.TabIndex = 108;
@@ -377,7 +377,7 @@ namespace School_Mang.PL.NATIGA
             // 
             this.txt_scince_practical.Font = new System.Drawing.Font("Noto Naskh Arabic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_scince_practical.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
-            this.txt_scince_practical.Location = new System.Drawing.Point(434, 64);
+            this.txt_scince_practical.Location = new System.Drawing.Point(349, 64);
             this.txt_scince_practical.MaxLength = 20;
             this.txt_scince_practical.Name = "txt_scince_practical";
             this.txt_scince_practical.Size = new System.Drawing.Size(68, 40);
@@ -390,7 +390,7 @@ namespace School_Mang.PL.NATIGA
             this.lbl_sinces_practical.AutoSize = true;
             this.lbl_sinces_practical.Font = new System.Drawing.Font("Noto Naskh Arabic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_sinces_practical.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(60)))), ((int)(((byte)(60)))));
-            this.lbl_sinces_practical.Location = new System.Drawing.Point(438, 31);
+            this.lbl_sinces_practical.Location = new System.Drawing.Point(353, 31);
             this.lbl_sinces_practical.Name = "lbl_sinces_practical";
             this.lbl_sinces_practical.Size = new System.Drawing.Size(59, 29);
             this.lbl_sinces_practical.TabIndex = 106;

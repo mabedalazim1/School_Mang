@@ -317,6 +317,7 @@ namespace School_Mang.PL.NATIGA
             string grade_data = cmb_grade.Text;
             string year_data = Properties.Settings.Default.Year_Desc;
             byte term_id;
+            int yaer = Properties.Settings.Default.year_cod;
 
             string title;
             string file_name;
@@ -346,12 +347,36 @@ namespace School_Mang.PL.NATIGA
             // Get staticExcelFile Name
             switch (grade)
             {
+
                 case 10:
                 case 11:
-                case 1:
-                case 2:
                     MSG.MyMesg("لا توجد ملفات للصف المحدد .. !");
                     return;
+
+                case 1:
+                case 2:
+                    switch (yaer)
+                    {
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                            MSG.MyMesg("لا توجد ملفات للصف المحدد .. !");
+                            return;
+                        default: // اعتباراً من العام 2027 يتم اختبار الصفوف 1 و 2
+                            if (term == 1)
+                            {
+                                staticExcelFile = staticExcelFile + @"Excel\Final\Term_A\Term_A_1_Test.xlsx";
+                            }
+                            else
+                            {
+                                staticExcelFile = staticExcelFile + @"Excel\Final\Term_B\Term_B_1_Test.xlsx";
+                            }
+                            break;
+                    }
+
+                    break;
                 case 3:
                     if (term == 1)
                     {

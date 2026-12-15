@@ -235,7 +235,8 @@
                 }
                 else if (info.TestKind == 2)
                 {
-                    if (info.TestGrade == 3)
+                    if (info.TestGrade == 3||
+                    ((info.TestGrade == 1 || info.TestGrade == 2) && year > 5))
                         dtDegree = _excelImport.Read_Test(filePath, 0);
                     else if (info.TestGrade >= 4 && info.TestGrade <= 6)
                         dtDegree = _excelImport.Read_Test(filePath);

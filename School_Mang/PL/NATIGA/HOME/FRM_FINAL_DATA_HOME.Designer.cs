@@ -223,7 +223,7 @@ namespace School_Mang.PL.NATIGA.HOME
             this.lbl_get_dgree_a.AutoSize = true;
             this.lbl_get_dgree_a.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lbl_get_dgree_a.Font = new System.Drawing.Font("LBC", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_get_dgree_a.Location = new System.Drawing.Point(23, 117);
+            this.lbl_get_dgree_a.Location = new System.Drawing.Point(23, 123);
             this.lbl_get_dgree_a.Name = "lbl_get_dgree_a";
             this.lbl_get_dgree_a.Size = new System.Drawing.Size(219, 37);
             this.lbl_get_dgree_a.TabIndex = 7;

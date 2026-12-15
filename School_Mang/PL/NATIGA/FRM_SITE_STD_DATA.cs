@@ -286,7 +286,7 @@ namespace School_Mang.PL.NATIGA
                 int grade_id = _context.Natiga.TestGradeId;
                 int test_month = _context.Natiga.TestMonth;
 
-                DataTable Dt = new DataTable();
+                DataTable Dt;
 
                 switch (test_kind)
                 {
@@ -362,9 +362,6 @@ namespace School_Mang.PL.NATIGA
 
         private async void cmb_grade_DropDownClosed(object sender, EventArgs e)
         {
-            if (!await InternetFlow.EnsureAsync())
-                return;
-
             try
             {
                 if (cmb_grade.SelectedValue == null ||

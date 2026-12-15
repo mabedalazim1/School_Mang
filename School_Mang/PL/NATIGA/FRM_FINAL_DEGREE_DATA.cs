@@ -18,7 +18,7 @@ namespace School_Mang.PL.NATIGA
         }
 
         BL.NATEG.CLS_NATEG NATEG = new BL.NATEG.CLS_NATEG();
-        
+
 
 
         // Form Closed
@@ -78,15 +78,33 @@ namespace School_Mang.PL.NATIGA
                 textBox.Enabled = true;
             }
         }
+
+        private void DisableSubjects(byte test_kind)
+        {
+            byte year_id = Convert.ToByte(Properties.Settings.Default.year_cod);
+            byte grade_id = Convert.ToByte(_context.Natiga.TestGradeId);
+
+            bool disable =
+                year_id > 5 &&
+                (grade_id == 1 || grade_id == 2 || grade_id == 3) &&
+                (test_kind == 2 || test_kind == 4);
+
+            txt_scince.Enabled = !disable;
+            txt_social.Enabled = !disable;
+            txt_maharat.Enabled = !disable;
+            txt_tocnolegy.Enabled = !disable;
+        }
+
         private void Get_Data(byte test_kind)
         {
 
             // Change Lables For Grades
+
             byte test_grade_id = Convert.ToByte(_context.Natiga.TestGradeId);
             byte year_id = Convert.ToByte(Properties.Settings.Default.year_cod);
-
             switch (test_grade_id)
             {
+
                 case 10:
                 case 11:
                     lbl_mahrat.Location = new Point(189, 31);
@@ -103,16 +121,29 @@ namespace School_Mang.PL.NATIGA
                         case 3:
                             lbl_mahrat.Location = new Point(189, 31);
                             lbl_mahrat.Text = "بدنية";
+                            lbl_sinces.Text = "متعدد";
                             txt_test_kind.Text = "تقييم أخر العام";
                             break;
-
-                        case var expration when year_id > 3:
+                        case var expration when year_id > 5:
+                            lbl_sinces.Text = "توكاتسو";
                             lbl_mahrat.Location = new Point(189, 31);
                             lbl_mahrat.Text = "بدنية";
                             txt_social.Enabled = true;
                             txt_tocnolegy.Enabled = true;
                             lbl_tocnolegy.Text = "نهائي";
                             lbl_social.Text = "مبدئي";
+                            txt_test_kind.Text = _context.Natiga.FinalTestName;
+                            break;
+
+                        case var expration when year_id > 3:
+                            lbl_sinces.Text = "متعدد";
+                            lbl_mahrat.Location = new Point(189, 31);
+                            lbl_mahrat.Text = "بدنية";
+                            txt_social.Enabled = true;
+                            txt_tocnolegy.Enabled = true;
+                            lbl_tocnolegy.Text = "نهائي";
+                            lbl_social.Text = "مبدئي";
+                            txt_test_kind.Text = _context.Natiga.FinalTestName;
                             break;
                     }
                     break;
@@ -120,6 +151,28 @@ namespace School_Mang.PL.NATIGA
                     lbl_mahrat.Location = new Point(189, 31);
                     lbl_mahrat.Text = "بدنية";
                     txt_test_kind.Text = _context.Natiga.FinalTestName;
+
+                    switch (year_id)
+                    {
+                        case var expration when year_id > 5:
+                            lbl_sinces.Text = "توكاتسو";
+                            switch (test_kind)
+                            {
+                                case 1: case 3:
+                                    txt_tocnolegy.Enabled= true;
+                                    txt_social.Enabled= true;
+                                    txt_scince.Enabled= true;
+                                    txt_maharat.Enabled= true;
+                                    break;
+                                case 2: case 4:
+                                    txt_tocnolegy.Enabled = false;
+                                    txt_social.Enabled = false;
+                                    txt_scince.Enabled = false;
+                                    txt_maharat.Enabled = false;
+                                    break;
+                            }
+                            ; break;
+                    }
                     break;
 
                 case 4:
@@ -177,7 +230,7 @@ namespace School_Mang.PL.NATIGA
 
 
 
-                lbl_sinces.Text = "علوم";
+                // lbl_sinces.Text = "علوم";
                 switch (test_kind)
                 {
                     case 1:
@@ -254,7 +307,7 @@ namespace School_Mang.PL.NATIGA
 
                         txt_tocnolegy_practical.Enabled = false;
                         txt_scince_practical.Enabled = false;
-                        
+
 
                         if (_context.Natiga.TestGradeId < 4 || _context.Natiga.TestGradeId > 9)
                         {
@@ -262,7 +315,8 @@ namespace School_Mang.PL.NATIGA
                             txt_scince_practical.Text = "0";
                             txt_tocnolegy.Text = "0";
                             txt_tocnolegy_practical.Text = "0";
-                            lbl_sinces.Text = "متعدد";
+                            //lbl_sinces.Text = "متعدد";
+
                             switch (year_id)
                             {
                                 case 1:
@@ -284,8 +338,8 @@ namespace School_Mang.PL.NATIGA
                                     txt_maharat.Text = Dt.Rows[0]["maharat_B_2"].ToString();
                                     break;
                             }
-                           
-                           
+
+
                         }
                         else
                         {
@@ -302,7 +356,7 @@ namespace School_Mang.PL.NATIGA
 
                         }
 
-                       
+
                         // Get Absent Student
                         Cheack_Gyab(txt_ar, absent_ar_B);
                         Cheack_Gyab(txt_din, absent_din_B);
@@ -337,15 +391,16 @@ namespace School_Mang.PL.NATIGA
                                     txt_social.Enabled = false;
                                     txt_tocnolegy.Enabled = false;
                                     break;
-                            }                        
+                            }
                             break;
-                    }                 
+                    }
                 }
                 else
                 {
                     txt_social.Enabled = true;
                     txt_tocnolegy.Enabled = true;
                 }
+                DisableSubjects(test_kind);
             }
             catch (Exception e)
             {
@@ -365,7 +420,7 @@ namespace School_Mang.PL.NATIGA
             byte test_kind = _context.Natiga.FinalTestKind;
             double max_degree = 0;
 
-            byte  year = Convert.ToByte(Properties.Settings.Default.year_cod);
+            byte year = Convert.ToByte(Properties.Settings.Default.year_cod);
             byte grade = Convert.ToByte(_context.Natiga.TestGradeId);
             try
             {
@@ -382,7 +437,31 @@ namespace School_Mang.PL.NATIGA
                             case 2:
                             case 3:
                                 max_degree = 4;
-                                break; 
+                                break;
+                            case var expression when year > 5:
+                                switch (test_kind)
+                                {
+                                    case 1:
+                                    case 3:
+                                        max_degree = 40;
+                                        break;
+                                    case 2:
+                                    case 4:
+                                        max_degree = 60;
+                                        break;
+                                }
+                                if (textBox.Name == "txt_scince" ||
+                                    textBox.Name == "txt_maharat")
+                                {
+                                    max_degree = 100;
+                                }
+
+                                if (textBox.Name == "txt_tocnolegy" ||
+                                    textBox.Name == "txt_social")
+                                {
+                                    max_degree = 10;
+                                }
+                                break;
                             case var expression when year > 3:
                                 switch (test_kind)
                                 {
@@ -397,16 +476,36 @@ namespace School_Mang.PL.NATIGA
                                 }
                                 break;
                         }
-                   
+
                         break;
                     case 3:
-                       switch (year)
+                        switch (year)
                         {
                             case 1:
                             case 2:
                             case 3:
                                 max_degree = 4;
                                 break;
+
+                            case var expression when year > 5:
+                                switch (test_kind)
+                                {
+                                    case 1:
+                                    case 3:
+                                        max_degree = 40;
+                                        break;
+                                    case 2:
+                                    case 4:
+                                        max_degree = 60;
+                                        break;
+                                }
+                                if (textBox.Name == "txt_scince" ||
+                                    textBox.Name == "txt_maharat")
+                                {
+                                    max_degree = 100;
+                                }
+                                break;
+
                             case var expression when year > 3:
                                 switch (test_kind)
                                 {
@@ -428,7 +527,7 @@ namespace School_Mang.PL.NATIGA
                     case 6:
                         switch (test_kind)
                         {
-                           
+
                             case 1:
                             case 3:
                                 switch (year)
@@ -441,7 +540,7 @@ namespace School_Mang.PL.NATIGA
                                         break;
 
                                 }
-                                
+
                                 break;
                             case 2:
                             case 4:
@@ -484,7 +583,7 @@ namespace School_Mang.PL.NATIGA
                                         }
                                         break;
                                 }
-                                
+
 
                                 break;
                             case 2:
@@ -508,7 +607,7 @@ namespace School_Mang.PL.NATIGA
                                         break;
                                 }
 
-                                
+
                                 break;
                         }
 
@@ -516,9 +615,9 @@ namespace School_Mang.PL.NATIGA
 
                 }
 
-                if ( (Convert.ToDouble(textBox.Text) > max_degree )|| (Convert.ToDouble(textBox.Text) < 0))
-                       
-                { 
+                if ((Convert.ToDouble(textBox.Text) > max_degree) || (Convert.ToDouble(textBox.Text) < 0))
+
+                {
                     MSG.ErrorMesg("تأكد من الدرجة ..!");
                     textBox.Text = txt_old.ToString();
                     textBox.Focus();
@@ -767,8 +866,8 @@ namespace School_Mang.PL.NATIGA
 
                 NATEG.Update_Final_Degree_Data(
                     ar, math, scince, scince_practical, social,
-                    english ,din, maharat, tocnolegy, tocnolegy_practical,
-                    studentGolos, testKind );
+                    english, din, maharat, tocnolegy, tocnolegy_practical,
+                    studentGolos, testKind);
 
                 MSG.MyMesg("تم تعديل الدرجات بنجاح ..!");
                 this.DialogResult = DialogResult.OK;

@@ -1312,6 +1312,30 @@
     <Content Include="MyReports\Talaba\rpt_Tadarg_Sen.rpt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="MyReports\Rasd\rpt_Rasd_Test_A_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MyReports\Rasd\rpt_Rasd_Test_A_Term_2_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MyReports\Rasd\rpt_Rasd_Test_A_Term_2_Part_1_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MyReports\Rasd\rpt_Rasd_Test_A_Term_2_Part_2_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MyReports\Review\rpt_Review_Rasd_Test_A_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MyReports\Natega\rpt_Natega_A_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MyReports\Natega\rpt_Natega_A_Part_1_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MyReports\Natega\rpt_Natega_A_Part_2_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="Resources\whatsapp2.png" />
     <None Include="Resources\whatsapp1.png" />
     <None Include="packages.config" />

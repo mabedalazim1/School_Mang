@@ -472,6 +472,21 @@ namespace School_Mang.RPT
                                 MSG.ErrorMesg("لا توجد كشوف للصف المحدد");
                                 Waiting.Stop();
                                 return;
+
+                            case var exptration when year_id > 5:
+
+                                switch (grade_id)
+                                {
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                        myReport.Load(Application.StartupPath + @"/MyReports/Rasd/rpt_Rasd_Test_A_2027.rpt");
+
+                                        myReport.SetParameterValue("@Year_Id", year_id);
+                                        myReport.SetParameterValue("@Grade_Id", grade_id);
+                                        break;
+                                }
+                                break;
                             case var exptration when year_id > 3:
 
                                 switch (grade_id)
@@ -559,6 +574,27 @@ namespace School_Mang.RPT
                                 MSG.ErrorMesg("لا توجد كشوف للصف المحدد");
                                 Waiting.Stop();
                                 return;
+
+                            case var exptration when year_id > 5:
+
+                                switch (grade_id)
+                                {
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                        myReport.Load(Application.StartupPath + @"/MyReports/Rasd/rpt_Rasd_Test_A_Term_2_2027.rpt");
+
+                                        myReport.SetParameterValue("@Year_Id", 0);
+                                        myReport.SetParameterValue("@Grade_Id", 0);
+                                        myReport.SetParameterValue("@Year_Id", year_id, "rpt_Rasd_Test_A_Term_2_Part_1_2027.rpt");
+                                        myReport.SetParameterValue("@Grade_Id", grade_id, "rpt_Rasd_Test_A_Term_2_Part_1_2027.rpt");
+
+                                        myReport.SetParameterValue("@Year_Id", year_id, "rpt_Rasd_Test_A_Term_2_Part_2_2027.rpt");
+                                        myReport.SetParameterValue("@Grade_Id", grade_id, "rpt_Rasd_Test_A_Term_2_Part_2_2027.rpt");
+                                        break;
+                                }
+                                break;
+
                             case var exptration when year_id > 3:
 
                                 switch (grade_id)
@@ -651,6 +687,22 @@ namespace School_Mang.RPT
                                 MSG.ErrorMesg("لا توجد كشوف للصف المحدد");
                                 Waiting.Stop();
                                 return;
+
+                            case var expration when year_id > 5:
+                                switch (grade_id)
+                                {
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                        myReport.Load(Application.StartupPath + @"/MyReports/Review/rpt_Review_Rasd_Test_A_2027.rpt");
+
+                                        myReport.SetParameterValue("@Year_Id", year_id);
+                                        myReport.SetParameterValue("@Grade_Id", grade_id);
+
+                                        break;
+                                }
+                                break;
+
                             case var expration when year_id > 3:
                                 switch (grade_id)
                                 {
@@ -738,6 +790,26 @@ namespace School_Mang.RPT
                                 MSG.ErrorMesg("لا توجد كشوف للصف المحدد");
                                 Waiting.Stop();
                                 return;
+                            case var expration when year_id > 5:
+                                switch (grade_id)
+                                {
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                        myReport.Load(Application.StartupPath + @"/MyReports/Natega/rpt_Natega_A_2027.rpt");
+
+                                        myReport.SetParameterValue("@Year_Id", 0);
+                                        myReport.SetParameterValue("@Grade_Id", 0);
+
+                                        myReport.SetParameterValue("@Year_Id", year_id, "rpt_Natega_A_Part_1_2027.rpt");
+                                        myReport.SetParameterValue("@Grade_Id", grade_id, "rpt_Natega_A_Part_1_2027.rpt");
+
+                                        myReport.SetParameterValue("@Year_Id", year_id, "rpt_Natega_A_part_2_2027.rpt");
+                                        myReport.SetParameterValue("@Grade_Id", grade_id, "rpt_Natega_A_part_2_2027.rpt");
+                                        break;
+                                }
+                                break;
+
                             case var expration when year_id > 3:
                                 switch (grade_id)
                                 {

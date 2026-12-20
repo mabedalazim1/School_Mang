@@ -887,30 +887,58 @@ namespace School_Mang.RPT
                 ReportDocument myReport = new ReportDocument();
                 if(term == 1)
                 {
-
-                    switch (grade_id)
+                    switch (year)
                     {
-                        case 10:
-                        case 11:
-                        case 1:
-                        case 2:
-                            MSG.ErrorMesg("لم يتم إتاحة هذا الإجراء .. !");
-                            return;
-                        case 3:
-                            myReport.Load(Application.StartupPath + @"/MyReports/Natega/rpt_Koshof_Natega_Term_A_Grade_3_2025.rpt");
-                            break;
-                        case 4:
-                        case 5:
-                        case 6:
-                            myReport.Load(Application.StartupPath + @"/MyReports/Natega/rpt_Koshof_Natega_B_Term_A_2025.rpt");
-                            break;
+                        case var expration when year <= 5:
+                            switch (grade_id)
+                            {
+                                case 10:
+                                case 11:
+                                case 1:
+                                case 2:
+                                    MSG.ErrorMesg("لم يتم إتاحة هذا الإجراء .. !");
+                                    return;
+                                case 3:
+                                    myReport.Load(Application.StartupPath + @"/MyReports/Natega/rpt_Koshof_Natega_Term_A_Grade_3_2025.rpt");
+                                    break;
+                                case 4:
+                                case 5:
+                                case 6:
+                                    myReport.Load(Application.StartupPath + @"/MyReports/Natega/rpt_Koshof_Natega_B_Term_A_2025.rpt");
+                                    break;
 
-                        case 7:
-                        case 8:
-                        case 9:
-                            MSG.MyExclamationMsg("هذا الاجراء غير متاح في نصف العام للصف المحدد .. !");
-                            return;
+                                case 7:
+                                case 8:
+                                case 9:
+                                    MSG.MyExclamationMsg("هذا الاجراء غير متاح في نصف العام للصف المحدد .. !");
+                                    return;
+                            }
+                            break;
+                        case var expration when year > 5:
+                            switch (grade_id)
+                            {
+                                case 10:
+                                case 11:
+                                    MSG.ErrorMesg("لم يتم إتاحة هذا الإجراء .. !");
+                                    return;
+                                case 3:
+                                    myReport.Load(Application.StartupPath + @"/MyReports/Natega/rpt_Koshof_Natega_Term_A_Grade_3_2025.rpt");
+                                    break;
+                                case 4:
+                                case 5:
+                                case 6:
+                                    myReport.Load(Application.StartupPath + @"/MyReports/Natega/rpt_Koshof_Natega_B_Term_A_2025.rpt");
+                                    break;
+
+                                case 7:
+                                case 8:
+                                case 9:
+                                    MSG.MyExclamationMsg("هذا الاجراء غير متاح في نصف العام للصف المحدد .. !");
+                                    return;
+                            }
+                            break;
                     }
+                    
                 }
                 else
                 {

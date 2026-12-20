@@ -281,11 +281,29 @@ namespace School_Mang.PL.NATIGA
                 {
                     switch (year)
                     {
-                        case var expration when year < 4:
+                        case 1:
+                        case 2:
+                        case 3:
                             MSG.ErrorMesg("هذا الإجراء متاح فى نهاية العام فقط ..!");
                             MSG.MyExclamationMsg("يرجي التأكد من نوع الاختبار ..!");
                             cmb_grade.Focus();
                             return;
+
+
+                        case var expration when year > 5:
+                            switch (grade)
+                            {
+                                case 10:
+                                case 11:
+                                    MSG.ErrorMesg("هذا الإجراء متاح فى نهاية العام فقط ..!");
+                                    MSG.MyExclamationMsg("يرجي التأكد من نوع الاختبار ..!");
+                                    cmb_grade.Focus();
+                                    return;
+                                default:
+
+                                    RPT.OpenFinal_Koshof(year, grade, 1);
+                                    return;
+                            }
                         case var expration when year > 3:
                             switch (grade)
                             {

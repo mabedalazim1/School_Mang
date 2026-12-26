@@ -1336,6 +1336,15 @@
     <Content Include="MyReports\Natega\rpt_Natega_A_Part_2_2027.rpt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="MyReports\Analysis\rpt_Analysis_prim_A_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MyReports\Analysis\rpt_Analysis_prim_B_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MyReports\Analysis\rpt_Analysis_prep_A_2027.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="Resources\whatsapp2.png" />
     <None Include="Resources\whatsapp1.png" />
     <None Include="packages.config" />

@@ -355,7 +355,21 @@ namespace School_Mang.PL.NATIGA
                 Waiting.Stop();
             }
         }
+        private bool IsGradeNotAllowed(int grade)
+        {
+            switch (grade)
+            {
+                case 9:
+                case 10:
+                case 11:
+                    MSG.ErrorMesg("هذا الاجراء غير متاح للصف المحدد ..!");
+                    cmb_grade.Focus();
+                    return true;
 
+                default:
+                    return false;
+            }
+        }
         private void OpenFinalAhsaaEdara(byte test_kind)
         {
             Waiting.Start();
@@ -366,25 +380,41 @@ namespace School_Mang.PL.NATIGA
 
                 if (test_kind == 1)
                 {
+                    switch (year)
+                    {
+                        case var expration when year < 5:
+                            {
+                                MSG.ErrorMesg("هذا الإجراء متاح فى نهاية العام فقط ..!");
+                                MSG.MyExclamationMsg("يرجي التأكد من نوع الاختبار لم يتم إضافته لنصف العام ..!");
+                                cmb_grade.Focus();
+                                return;
+                            }
+                        case var expration when year > 5:
+                            {
+                                if (IsGradeNotAllowed(grade))
+                                    return;
 
-                    MSG.ErrorMesg("هذا الإجراء متاح فى نهاية العام فقط ..!");
-                    MSG.MyExclamationMsg("يرجي التأكد من نوع الاختبار لم يتم إضافته لنصف العام ..!");
-                    cmb_grade.Focus();
-                    return;
-
+                                RPT.OpenAhsaaEdara_2027(year, grade, test_kind);
+                                break;
+                            }
+                    }
                 }
                 else
                 {
-                    switch (grade)
-                    {
-                        case 11:
-                        case 10:
-                        case 9:
-                            MSG.ErrorMesg("هذا الاجراء غير متاح للصف المحدد ..!");
-                            return;
-                    }
+                    if (IsGradeNotAllowed(grade))
+                        return;
 
-                    RPT.OpenAhsaaEdara(year, grade);
+                    switch (year)
+                    {
+                        case var expration when year < 5:
+
+                            RPT.OpenAhsaaEdara(year, grade);
+                            break;
+                        case var expration when year > 5:
+
+                            RPT.OpenAhsaaEdara_2027(year, grade, test_kind);
+                            break;
+                    }
                 }
             }
             catch (Exception e)

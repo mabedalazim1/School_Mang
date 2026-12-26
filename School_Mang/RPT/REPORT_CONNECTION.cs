@@ -1047,6 +1047,54 @@ namespace School_Mang.RPT
             myReport.SetParameterValue("@Grade_Id", grade_id);
             OpenReport(myReport, "إحصاء النتيجة", "إحصاء النتيجة");
         }
+
+        public void OpenAhsaaEdara_2027(int year_id, int grade_id,int test_kind)
+        {
+            ReportDocument myReport = new ReportDocument();
+            if (test_kind == 1) 
+            {
+                switch (grade_id)
+                {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                        myReport.Load(Application.StartupPath + @"/MyReports/Analysis/rpt_Analysis_prim_A_2027.rpt");
+                        break;
+                    case 7:
+                    case 8:
+                        myReport.Load(Application.StartupPath + @"/MyReports/Analysis/rpt_Analysis_prep_A_2027.rpt");
+                        break;
+
+                }
+            }
+            else 
+            {
+                switch (grade_id)
+                {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                        myReport.Load(Application.StartupPath + @"/MyReports/Analysis/rpt_Analysis_prim_B_2027.rpt");
+                        break;
+                    case 7:
+                    case 8:
+                        myReport.Load(Application.StartupPath + @"/MyReports/Analysis/rpt_Analysis_prep_B_2027.rpt");
+                        break;
+
+                }
+            }
+            myReport.SetParameterValue("@Year_Id", year_id);
+            myReport.SetParameterValue("@Grade_Id", grade_id);
+            OpenReport(myReport, "إحصاء النتيجة", "إحصاء النتيجة");
+
+        }
+
         public void OpenDegree_Statement(int year_id,
                                int grade_id,
                                string std_code)

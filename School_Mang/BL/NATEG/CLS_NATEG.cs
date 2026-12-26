@@ -237,7 +237,7 @@ namespace School_Mang.BL.NATEG
                                     decimal arabic_A_1, decimal dain_A_1,
                                     decimal math_A_1, decimal scince_A_1,
                                     decimal social_A_1, decimal english_A_1,
-                                    decimal maharat_A_1, decimal tocnolegy_A_1)
+                                    decimal tocnolegy_A_1, decimal maharat_A_1)
         {
 
             DAL.ExecNonQuery("SP_Add_Amal_A_4_5_6",
@@ -249,8 +249,8 @@ namespace School_Mang.BL.NATEG
                  SqlParam.Float("@scince_A_1", scince_A_1),
                  SqlParam.Float("@social_A_1", social_A_1),
                  SqlParam.Float("@english_A_1", english_A_1),
-                 SqlParam.Float("@maharat_A_1", maharat_A_1),
-                 SqlParam.Float("@tocnolegy_A_1", tocnolegy_A_1)
+                 SqlParam.Float("@tocnolegy_A_1", tocnolegy_A_1),
+                 SqlParam.Float("@maharat_A_1", maharat_A_1)
              );
         }
 
@@ -342,7 +342,7 @@ namespace School_Mang.BL.NATEG
                                     decimal arabic_B_1, decimal dain_B_1,
                                     decimal math_B_1, decimal scince_B_1,
                                     decimal social_B_1, decimal english_B_1,
-                                    decimal maharat_B_1, decimal tocnolegy_B_1)
+                                    decimal tocnolegy_B_1, decimal maharat_B_1)
         {
 
             DAL.ExecNonQuery("SP_Add_Amal_B_4_5_6",
@@ -354,8 +354,8 @@ namespace School_Mang.BL.NATEG
          SqlParam.Float("@scince_B_1", scince_B_1),
          SqlParam.Float("@social_B_1", social_B_1),
          SqlParam.Float("@english_B_1", english_B_1),
-         SqlParam.Float("@maharat_B_1", maharat_B_1),
-         SqlParam.Float("@tocnolegy_B_1", tocnolegy_B_1)
+         SqlParam.Float("@tocnolegy_B_1", tocnolegy_B_1),
+         SqlParam.Float("@maharat_B_1", maharat_B_1)
      );
         }
 

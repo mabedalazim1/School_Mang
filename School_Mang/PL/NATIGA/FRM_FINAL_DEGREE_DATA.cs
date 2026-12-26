@@ -93,6 +93,15 @@ namespace School_Mang.PL.NATIGA
             txt_social.Enabled = !disable;
             txt_maharat.Enabled = !disable;
             txt_tocnolegy.Enabled = !disable;
+
+            if (grade_id >= 4 && grade_id <= 6)
+            {
+                bool disableMaharat =
+                    year_id > 3 &&
+                    (test_kind == 2 || test_kind == 4);
+
+                txt_maharat.Enabled = !disableMaharat;
+            }
         }
 
         private void Get_Data(byte test_kind)
@@ -537,6 +546,10 @@ namespace School_Mang.PL.NATIGA
                                         break;
                                     case var expression when year > 3:
                                         max_degree = 40;
+                                        if (textBox.Name == "txt_maharat")
+                                        {
+                                            max_degree = 100;
+                                        }
                                         break;
 
                                 }
@@ -552,7 +565,6 @@ namespace School_Mang.PL.NATIGA
                                     case var expression when year > 3:
                                         max_degree = 60;
                                         break;
-
                                 }
                                 break;
                         }
@@ -580,6 +592,10 @@ namespace School_Mang.PL.NATIGA
                                         if (textBox.Name == "txt_scince_practical" || textBox.Name == "txt_tocnolegy_practical")
                                         {
                                             max_degree = 6;
+                                        }
+                                        if (textBox.Name == "txt_scince" || textBox.Name == "txt_tocnolegy")
+                                        {
+                                            max_degree = 24;
                                         }
                                         break;
                                 }

@@ -188,8 +188,8 @@ namespace School_Mang.BL.Services.Nateg
                 ("scince", typeof(decimal)),
                 ("social", typeof(decimal)),
                 ("english", typeof(decimal)),
-                ("maharat", typeof(decimal)),
-                ("tocnolegy", typeof(decimal))
+                ("tocnolegy", typeof(decimal)),
+                ("maharat", typeof(decimal))
             );
 
             ReadExcelRows(staticExcelFile, (range, i) =>
@@ -205,8 +205,8 @@ namespace School_Mang.BL.Services.Nateg
                 row["scince"] = ReadDecimalValue(range, i, 8);
                 row["social"] = ReadDecimalValue(range, i, 9);
                 row["english"] = ReadDecimalValue(range, i, 10);
-                row["maharat"] = ReadDecimalValue(range, i, 11);
-                row["tocnolegy"] = ReadDecimalValue(range, i, 12);
+                row["tocnolegy"] = ReadDecimalValue(range, i, 11); 
+                row["maharat"] = ReadDecimalValue(range, i, 12);
 
                 dt.Rows.Add(row);
             });
@@ -256,8 +256,8 @@ namespace School_Mang.BL.Services.Nateg
                         row["scince"] = ReadDecimalValue(range, i, 6);
                         row["social"] = ReadDecimalValue(range, i, 7);
                         row["english"] = ReadDecimalValue(range, i, 8);
-                        row["maharat"] = ReadDecimalValue(range, i, 9);
-                        row["tocnolegy"] = ReadDecimalValue(range, i, 10);
+                        row["tocnolegy"] = ReadDecimalValue(range, i, 9);
+                        row["maharat"] = 0;
                         break;
 
                     case 2:

@@ -244,24 +244,8 @@ namespace School_Mang.BL.Services.Nateg
                     dtDegree = _excelImport.Read_Test(filePath, 2);
                 else
                     throw new InvalidOperationException("الصف غير مدعوم.");
-
-                switch (info.TestGrade)
-                {
-                    case 1:
-                    case 2:
-                    case 3:
-                        ValidateDegreeData(dtDegree, 5);
-                        break;
-                    case 4:
-                    case 5:
-                    case 6:
-                        ValidateDegreeData(dtDegree, 8);
-                        break;
-                    case 7:
-                    case 8:
-                        ValidateDegreeData(dtDegree, 10);
-                        break;
-                }
+                
+                ValidateDegreeData(dtDegree, 9);
 
                 foreach (DataRow row in dtDegree.Rows)
                 {
